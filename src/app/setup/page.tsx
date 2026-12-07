@@ -1,0 +1,7 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { Header } from "@/components/ui";
+
+export default function SetupPage() {
+  return <><Header /><main className="setup-content"><p className="eyebrow">One-time host setup</p><h1>Connect the table.</h1><ol><li>Create a <a href="https://supabase.com/dashboard" target="_blank" rel="noopener noreferrer">Supabase project</a> and enable <strong>Anonymous Sign-Ins</strong> under Authentication.</li><li>In its SQL Editor, run <code>supabase/migrations/001_game.sql</code>. Enable Cron, then run <code>supabase/schedule.sql</code>.</li><li>Set <code>NEXT_PUBLIC_SUPABASE_URL</code>, <code>NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</code> and the server-only <code>SUPABASE_SERVICE_ROLE_KEY</code> in your local environment and Vercel project settings. Keep secrets out of chat and source control.</li><li>Import your repository into <a href="https://vercel.com/new" target="_blank" rel="noopener noreferrer">Vercel</a>, deploy, and create a test room.</li></ol><p className="muted">The repository README has the full setup, security notes and game-night rehearsal checklist.</p><div className="toolbar" style={{ marginTop: 24 }}><Link className="button primary" href="/">Back to the table<ArrowRight size={16} /></Link><Link className="button" href="/practice">Local practice<ArrowRight size={16} /></Link></div></main></>;
+}
