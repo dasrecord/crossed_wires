@@ -10,7 +10,7 @@ export const packNames = { everyday: "Everyday", holiday: "Holiday", food: "Food
 export const timerNames = { off: "Untimed", separate: "Clue + guess clocks", turn: "Turn clock", bank: "Team time banks" };
 export type Send = (action: Action) => Promise<boolean>;
 
-export function SettingsDialog({ view, busy, send, close }: { view: View; busy: boolean; send: Send; close: () => void }) {
+export function SettingsDialog({ view, busy, send, close, editPracticeSettings, saveError }: { view: View; busy: boolean; send: Send; close: () => void; editPracticeSettings?: () => void; saveError?: string }) {
   const [settings, setSettings] = useState<Settings>(view.settings);
   const [words, setWords] = useState(view.settings.customWords.join("\n")); const [error, setError] = useState("");
   const editable = !view.match && view.hostId === view.you;
@@ -22,7 +22,8 @@ export function SettingsDialog({ view, busy, send, close }: { view: View; busy: 
     if (await send({ type: "settings", settings: { ...settings, customWords } })) close();
   }
   return <Modal title={editable ? "Table settings" : "Match settings"} close={close}>
-    {error && <div className="notice error" role="alert">{error}</div>}
+    {(error || saveError) && <div className="notice error" role="alert">{error || saveError}</div>}
+    {!editable && <div className="notice">{view.match ? "Settings can be changed between rounds." : "Only the host can change settings."}{view.match && editPracticeSettings && <button className="button full" type="button" onClick={editPracticeSettings}>End practice round and edit settings</button>}</div>}
     <form onSubmit={save} className="settings-fields">
       <label className="field">Rules<select aria-label="Rules" disabled={!editable || busy} value={settings.rule} onChange={(event) => change("rule", event.target.value as Settings["rule"])}>{Object.entries(ruleNames).map(([key, name]) => <option key={key} value={key}>{name}</option>)}</select></label>
       <label className="field">Word pack<select aria-label="Word pack" disabled={!editable || busy} value={settings.pack} onChange={(event) => change("pack", event.target.value as Settings["pack"])}>{Object.entries(packNames).map(([key, name]) => <option key={key} value={key}>{name}</option>)}</select></label>

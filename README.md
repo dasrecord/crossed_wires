@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000/practice for a fully local sample game. The practice player selector intentionally allows viewing all sample roles; it is not a multiplayer room. Real rooms require the Supabase setup below. Practice resets on refresh and never sends sample state to the database.
+Open http://localhost:3000/practice for a fully local sample game. The practice player selector intentionally allows viewing all sample roles; it is not a multiplayer room. Real rooms require the Supabase setup below. Practice rounds reset on refresh, but settings and custom words are saved in this browser. Practice never sends sample state to the database.
 
 ## One-Time Supabase Setup
 

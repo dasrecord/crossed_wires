@@ -91,6 +91,8 @@ input.code-input { font-family: var(--font-heading); text-transform: uppercase; 
 .word-card { position: relative; min-width: 0; width: 100%; height: 100%; border: 1px solid #c9d0c1; border-bottom: 3px solid #c2cab9; background: #fff; display: flex; align-items: center; justify-content: center; padding: 12px 6px; border-radius: 5px; transition: background .12s; overflow: hidden; }
 .word-card:disabled { opacity: 1; }
 .word-card:not(:disabled):hover { background: #eaf0e0; border-color: #839a69; }
+.word-card.selected:not(:disabled) { background: #e4efd7; box-shadow: inset 0 0 0 3px #477433; }
+.word-card { -webkit-touch-callout: none; user-select: none; }
 .word { font-size: 17px; font-weight: 700; line-height: 1.25; text-align: center; overflow-wrap: anywhere; width: 100%; }
 .card-corner { position: absolute; top: 5px; left: 6px; color: #a3ad98; font-size: 9px; font-weight: 500; }
 .card-symbol { position: absolute; bottom: 5px; right: 6px; display: flex; opacity: .65; }
@@ -104,6 +106,7 @@ input.code-input { font-family: var(--font-heading); text-transform: uppercase; 
 .word-card.revealed-assassin { background: #232920; color: #fff; border-color: #11190e; }
 .word-card[class*="revealed-"] .card-corner, .word-card[class*="key-"] .card-corner { color: inherit; opacity: .65; }
 .board-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 14px; color: var(--muted); font-size: 12px; }
+.reveal-selection { min-height: 36px; padding: 6px 10px; color: var(--ink); }
 .sidebar-section { border-top: 1px solid var(--line); padding: 18px 0; }
 .sidebar-section:first-child { border-top: 0; padding-top: 0; }
 .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
@@ -194,37 +197,42 @@ input.code-input { font-family: var(--font-heading); text-transform: uppercase; 
   .home-form { padding: 24px 20px; gap: 18px; }
   .home-form + .home-form { border-left: 0; border-top: 1px solid var(--line); }
   .home-table, .home-footer { align-items: flex-start; flex-wrap: wrap; }
-  .room-shell { padding: 16px 12px 28px; }
-  .room-toolbar { gap: 8px; margin-bottom: 16px; }
+  .room-shell { padding: 10px 12px 28px; }
+  .room-toolbar { gap: 8px; margin-bottom: 10px; }
   .room-label { gap: 6px; }
   .room-label h1 { font-size: 20px; }
   .room-label .tag { font-size: 10px; }
-  .team-score { padding: 12px; gap: 6px; }
+  .team-score { padding: 8px 12px; gap: 6px; }
   .score-identity { gap: 8px; }
   .score-identity img { width: 30px; height: 30px; }
   .score-identity h2 { font-size: 17px; }
   .score-number { font-size: 28px; }
   .score-caption { font-size: 10px; }
-  .scoreboard { margin-bottom: 14px; }
-  .game-layout, .display .game-layout { grid-template-columns: 1fr; gap: 18px; }
-  .word-board { gap: 5px; aspect-ratio: 1.1; }
+  .scoreboard { margin-bottom: 8px; }
+  .game-layout, .display .game-layout { grid-template-columns: 1fr; gap: 8px; }
+  .word-board { gap: 5px; aspect-ratio: auto; height: clamp(240px, 65vw, 300px); }
   .word-card { padding: 10px 4px; }
   .word, .display .word { font-size: 12px; line-height: 1.3; }
   .card-corner { top: 3px; left: 4px; font-size: 8px; }
   .card-symbol { bottom: 3px; right: 4px; }
   .card-symbol svg { width: 11px; height: 11px; }
-  .sidebar { border-top: 1px solid var(--line); padding-top: 16px; }
+  .sidebar { border-top: 1px solid var(--line); padding-top: 8px; }
   .sidebar-section:first-child { padding-top: 0; }
-  .board-top { margin-bottom: 10px; }
+  .sidebar-section:first-child .section-heading { margin-bottom: 4px; }
+  .clue-live { min-height: 0; padding: 4px 0; }
+  .clue-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .clue-inputs { grid-template-columns: minmax(0, 1fr) 64px; }
+  .clue-form .button { width: auto; }
+  .board-top { margin-bottom: 4px; }
   .board-clue { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 0 0 12px; font-size: 13px; }
   .board-clue strong { font: 700 17px var(--font-heading); overflow-wrap: anywhere; }
   .turn-title { font-size: 14px; }
-  .board-footer { font-size: 11px; }
+  .board-footer { font-size: 11px; padding-top: 6px; }
   .team-lobbies { grid-template-columns: 1fr; }
   .team-lobby { min-height: 150px; padding: 18px; }
   .team-lobby + .team-lobby { border-left: 0; border-top: 1px solid var(--line); }
   .lobby-heading h2 { font-size: 24px; }
-  .practice-strip { flex-wrap: wrap; }
+  .practice-strip { flex-wrap: wrap; padding: 6px 0; margin-bottom: 8px; }
   .modal { padding: 20px; }
 }
 @media (max-width: 350px) {
@@ -232,6 +240,5 @@ input.code-input { font-family: var(--font-heading); text-transform: uppercase; 
   .room-toolbar { flex-wrap: wrap; }
   .word { font-size: 11px; }
   .score-identity img { display: none; }
-  .word-board { aspect-ratio: 1; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
